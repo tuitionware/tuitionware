@@ -1,0 +1,9 @@
+node_modules/
+dist/
+test-folders/
+
+# Not published: the planning notes contain the paid version's lines
+CLAUDE.md
+EPISODE2.md
+archive/
+.claude/

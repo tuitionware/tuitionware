@@ -1,0 +1,49 @@
+{
+  "name": "your-computer-is-suing-you",
+  "productName": "YOUR COMPUTER IS SUING YOU",
+  "version": "1.0.0",
+  "description": "Your computer takes you to court. With evidence.",
+  "author": "TUITIONWARE",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "build": "electron-builder --win --x64 --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.2",
+    "electron-builder": "26.18.0"
+  },
+  "overrides": {
+    "tar": "8.2.1"
+  },
+  "build": {
+    "appId": "com.tuitionware.episode1",
+    "copyright": "TUITIONWARE",
+    "files": [
+      "main.js",
+      "preload.js",
+      "evidence.js",
+      "save-image.js",
+      "ui/**"
+    ],
+    "electronLanguages": [
+      "en-US"
+    ],
+    "win": {
+      "target": "zip",
+      "icon": "icon.ico",
+      "requestedExecutionLevel": "asInvoker"
+    },
+    "artifactName": "your-computer-is-suing-you-${version}-windows.${ext}",
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  }
+}

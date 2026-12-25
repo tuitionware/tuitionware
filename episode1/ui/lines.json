@@ -1,0 +1,51 @@
+{
+  "ask": "The court requests permission to COUNT files in:",
+  "promise": "Names, sizes and dates only. Nothing is opened, changed or sent anywhere. I keep counting until you send me away.",
+  "refused": "Suspicious. But that is your right.",
+  "clean": "{n} files. Nothing illegal. I don't trust it.",
+  "cannotSee": "I couldn't look in there. Suspicious folder.",
+  "nothing": "I have seen nothing. You didn't let me look.",
+  "more": [
+    "{n}. I saw that.",
+    "Another one. That makes {n}.",
+    "{n}. You will never open it.",
+    "{n} files. I was asleep. I was happy.",
+    "That's {n} now. Put it with the others.",
+    "{n}. I will remember this. Briefly.",
+    "Do you even know what that one is? {n}."
+  ],
+  "several": [
+    "{d} more. That makes {n}.",
+    "{d} new ones. In front of a judge.",
+    "{d} at a time now? {n}."
+  ],
+  "manyMore": [
+    "{d} files at once. Is everything okay?",
+    "{d} new files. I felt that in my sleep."
+  ],
+  "fewer": [
+    "...Noted.",
+    "{n}. Don't expect applause.",
+    "{n} to go. Do not stop now.",
+    "Something is gone. I don't know how to feel."
+  ],
+  "menu": [
+    "What.",
+    "This better be good.",
+    "I was having a nice dream."
+  ],
+  "deliberating": "Hmm.",
+  "notGuilty": "The court is honestly confused.",
+  "sentences": [
+    "3 restarts and a formal apology to the printer.",
+    "40 hours of folder service.",
+    "Life without \"Remind me later\".",
+    "Solitary confinement with your 2019 downloads."
+  ],
+  "save": {
+    "saved": "Saved. Show everyone what you did.",
+    "exists": "That name is taken. I never overwrite files.",
+    "failed": "I couldn't save it. The printer is jammed."
+  },
+  "disclaimer": "Parody. Not a real court. Your computer still loves you."
+}

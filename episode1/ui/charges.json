@@ -1,0 +1,26 @@
+{
+  "evidence": [
+    { "id": 1, "name": "Hoarding in the First Degree", "metric": "downloadsCount", "min": 300, "unit": "files in Downloads", "line": "{n} files in Downloads. The defendant calls this \"a system\"." },
+    { "id": 2, "name": "Mass Abandonment", "metric": "downloadsOverYear", "min": 50, "unit": "files over a year old", "line": "{n} files downloaded over a year ago. Nobody ever came for them." },
+    { "id": 3, "name": "Cold Case", "metric": "downloadsOldestDays", "min": 1095, "unit": "days waiting", "line": "One file has waited {n} days. It still asks about you." },
+    { "id": 4, "name": "Installer Neglect", "metric": "installers", "min": 10, "unit": "installers", "line": "{n} installers. The apps are installed. LET THEM GO." },
+    { "id": 5, "name": "Unlawful Imprisonment", "metric": "archives", "min": 10, "unit": "zip files", "line": "{n} zip files. There are things inside, Your Honor. They can hear us." },
+    { "id": 6, "name": "Fraudulent Studying", "metric": "pdfs", "min": 30, "unit": "PDFs", "line": "{n} PDFs saved. The court asks how many were read. The court already knows." },
+    { "id": 7, "name": "Grand Theft Storage", "metric": "downloadsGB", "min": 20, "unit": "GB of Downloads", "line": "{n} GB of Downloads. I used to have dreams. And space." },
+    { "id": 9, "name": "Public Indecency", "group": "desktop", "metric": "desktopCount", "min": 40, "unit": "items on the Desktop", "line": "{n} items on the Desktop. In front of everyone." },
+    { "id": 10, "name": "Destruction of Scenery", "group": "desktop", "metric": "desktopCount", "min": 80, "unit": "items on the Desktop", "line": "I had a wallpaper once, Your Honor. It was a mountain." },
+    { "id": 12, "name": "Perjury", "metric": "finalNames", "min": 3, "unit": "\"final\" files", "line": "{n} files named \"final\". They cannot all be telling the truth." },
+    { "id": 13, "name": "Cloning Without a License", "metric": "copies", "min": 10, "unit": "copies", "line": "{n} copies. The original has filed a restraining order." },
+    { "id": 14, "name": "Failure to Name a Child", "metric": "untitled", "min": 5, "unit": "nameless files", "line": "{n} files called \"untitled\" or \"New\". They have feelings and no names." },
+    { "id": 15, "name": "Paparazzi Activity", "metric": "screenshots", "min": 50, "unit": "screenshots", "line": "{n} screenshots. Name one reason. For any of them." },
+    { "id": 17, "name": "Forced Labor", "group": "uptime", "metric": "uptimeDays", "min": 7, "unit": "days since last real restart", "line": "{n} days since my last real restart. I have seen things." },
+    { "id": 18, "name": "Cruel and Unusual Uptime", "group": "uptime", "metric": "uptimeDays", "min": 21, "unit": "days since last real restart", "line": "{n} days without a restart. I no longer know what month it is." },
+    { "id": 19, "name": "Disturbing the Peace", "metric": "minuteOfDay", "between": [60, 300], "unit": "right now", "line": "It is {time}. You brought me to court at {time}." }
+  ],
+  "always": [
+    { "id": 21, "name": "Reckless Snacking", "line": "I found crumbs. I will not say where." },
+    { "id": 22, "name": "Emotional Damage", "line": "The defendant sighed at me while I was updating." },
+    { "id": 23, "name": "Verbal Abuse", "line": "\"Why is this so SLOW.\" Direct quote. I was doing my best." },
+    { "id": 24, "name": "Update Evasion", "line": "\"Remind me later.\" It is always later." }
+  ]
+}

@@ -1,0 +1,37 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 202" width="800" height="808">
+  <g stroke="#17141f" stroke-width="5" stroke-linecap="round" stroke-linejoin="round" fill="none">
+    <!-- body -->
+    <path d="M12 204Q14 156 66 146h68q52 10 54 58z" fill="#3a2f52"/>
+    <path d="M66 147l34 26 34-26" fill="#fffef6"/>
+    <path d="M97 160l-15 4-4 34h17zM103 160l15 4 4 34h-17z" fill="#fffef6"/>
+
+    <g id="head">
+      <!-- ears and a very shiny head -->
+      <circle cx="54" cy="100" r="11" fill="#e9a985"/><circle cx="146" cy="100" r="11" fill="#e9a985"/>
+      <path id="face" d="M100 34c34 0 47 26 46 58-1 40-18 68-46 68s-45-28-46-68c-1-32 12-58 46-58z" fill="#f5c9a5"/>
+      <path d="M72 58q8-12 22-14" stroke="#fff" stroke-width="9"/>
+      <!-- bags under the eyes, and cheeks -->
+      <path d="M70 110q11 9 23 0M107 110q12 9 23 0" stroke="#b9765c" stroke-width="4"/>
+      <g class="when-awake">
+        <circle cx="81" cy="97" r="12" fill="#fffef6"/><circle cx="119" cy="97" r="12" fill="#fffef6"/>
+        <circle cx="82" cy="100" r="3.5" fill="#17141f"/><circle cx="118" cy="100" r="3.5" fill="#17141f"/>
+        <path d="M68 96a13 13 0 0 1 26 0zM106 96a13 13 0 0 1 26 0z" fill="#e9a985"/>
+        <path d="M66 80l28 3M134 80l-28 3" stroke="#fffef6" stroke-width="9"/>
+        <path d="M84 145q16-7 32 0"/>
+      </g>
+      <!-- nose -->
+      <path d="M95 98q-3 14-9 18-2 13 14 13t14-13q-6-4-9-18" fill="#e9a985"/>
+    </g>
+
+    <!-- the enormous wig -->
+    <g id="wig" fill="#f4eee0">
+      <path d="M52 92Q48 20 100 16q52 4 48 76-10-6-13-24-18 2-35-8-17 10-35 8-3 18-13 24z"/>
+      <path d="M72 46q12-14 28-14M112 34q12 4 18 14" stroke-width="3"/>
+      <rect x="24" y="70" width="38" height="24" rx="12"/><rect x="138" y="70" width="38" height="24" rx="12"/>
+      <rect x="18" y="93" width="42" height="25" rx="12"/><rect x="140" y="93" width="42" height="25" rx="12"/>
+      <rect x="16" y="117" width="44" height="26" rx="13"/><rect x="140" y="117" width="44" height="26" rx="13"/>
+      <rect x="20" y="142" width="42" height="26" rx="13"/><rect x="138" y="142" width="42" height="26" rx="13"/>
+      <path d="M36 82h10M30 105h12M29 130h13M33 155h12M154 82h10M156 105h12M156 130h13M154 155h12" stroke-width="3"/>
+    </g>
+  </g>
+</svg>
