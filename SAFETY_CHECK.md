@@ -11,7 +11,7 @@ Last run on 2026-12-25 with Electron 45.8.2 on Windows 11, using practice folder
 | File functions really used | Watched the running app | Listing folders, reading sizes and dates, loading the app's own screens |
 | Network connections | Checked 68 times over 17 seconds | 0 |
 | Attempts to connect | Chromium's own network log | 0 |
-| Airplane mode | Used by hand: permission, verdict, adding a file, closing | Works the same |
+| Airplane mode | Used by hand: permission, verdict, saving the picture, closing | Works the same |
 | Files before and after | Compared number, size and dates of the practice files | Identical |
 | Before permission | Times a folder was looked at | 0 |
 | A folder that wasn't ticked | Allowed only `Desktop`, counted looks at `Downloads` | 0 |
@@ -19,7 +19,7 @@ Last run on 2026-12-25 with Electron 45.8.2 on Windows 11, using practice folder
 | After closing | Processes left | 0 |
 | Files Electron leaves behind | Looked after closing | 34 files, about 0.1 MB |
 
-Airplane mode was tested on a slightly earlier version, before sound and `Save image` were added.
+Airplane mode was tested by hand with the v1.0.0 download itself, built by GitHub Actions. Its VirusTotal result on 2026-12-25 was [0 of 64](https://www.virustotal.com/gui/file/2d5538a4bbb4b18bc6ab9a5920d7e15e5257c168587ced100116196646827126).
 
 ## Found and fixed along the way
 

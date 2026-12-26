@@ -1,0 +1,21 @@
+* { box-sizing: border-box; margin: 0; }
+body { width: 1080px; height: 1920px; overflow: hidden; position: relative; color: #17141f; background: #bcdff0; font: 700 34px/1.25 "Segoe Print", cursive; }
+body > * { position: absolute; }
+#wallpaper { inset: 0; }
+#taskbar { left: -10px; right: -10px; top: 1560px; bottom: -10px; background: #3a2f52; border: 9px solid #17141f; }
+#app { left: 0; top: 0; width: 360px; height: 640px; border: 0; transform-origin: 100% 100%; }
+#cursor { width: 72px; left: 0; top: 0; transform-origin: 0 0; }
+
+.icon { position: absolute; width: 230px; text-align: center; }
+.icon svg { display: block; width: 104px; margin: 0 auto 4px; }
+.icon span { display: inline-block; padding: 0 8px; font-size: 26px; line-height: 1.3; background: #fffef6; border-radius: 6px; }
+
+#caption { left: 60px; right: 60px; top: 262px; font: 400 118px/1.05 Impact, sans-serif; text-align: center; color: #fffef6; -webkit-text-stroke: 22px #17141f; paint-order: stroke fill; text-wrap: balance; }
+#honest { left: 50%; top: 196px; padding: 2px 20px; font-size: 31px; background: #fffef6; border: 4px solid #17141f; transform: translateX(-50%); white-space: nowrap; }
+
+#end { inset: 0; padding: 210px 70px 0; text-align: center; background: repeating-linear-gradient(#fae57e 0 61px, #a9c4c0 61px 64px); }
+#end .big { font: 400 128px/1.05 Impact, sans-serif; }
+#end img { display: block; height: 590px; margin: 16px auto 0; }
+#end .address { width: fit-content; margin: 0 auto; padding: 10px 34px; font: 400 82px/1.2 Impact, sans-serif; color: #fffef6; background: #17141f; }
+#end .note { width: fit-content; margin: 28px auto 0; padding: 8px 28px; font-size: 36px; line-height: 1.4; background: #fffef6; border: 5px solid #17141f; }
+#end .love { margin: 22px auto 0; font-size: 46px; }

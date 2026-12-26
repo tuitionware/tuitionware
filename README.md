@@ -49,6 +49,8 @@ npm start
 
 Copy it, change it, build something dumber with it. Just say where it came from: keep the copyright line and the license text from [LICENSE](LICENSE) in your copy. That's the MIT License, and that's the one rule.
 
+The video is made from the real app and a few pretend files: see `tools/video`. Its music is a public domain recording, not part of the MIT License: "In the Hall of the Mountain King" by Edvard Grieg, performed by the Czech National Symphony Orchestra for [Musopen](https://commons.wikimedia.org/wiki/File:Musopen_-_In_the_Hall_Of_The_Mountain_King.ogg).
+
 Made with help from Claude.
 
 Parody. Not a real court. Your computer still loves you.

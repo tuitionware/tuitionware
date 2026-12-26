@@ -7,3 +7,7 @@ CLAUDE.md
 EPISODE2.md
 archive/
 .claude/
+
+# The site lives in its own repository: tuitionware.github.io
+site/
+tools/show-site.mjs
