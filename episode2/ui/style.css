@@ -1,0 +1,108 @@
+/* The letters are Fredoka, by The Fredoka Project Authors, under the SIL Open Font License (see fonts/OFL.txt). */
+@font-face { font-family: Fredoka; src: url(fonts/fredoka.woff2) format("woff2"); font-weight: 300 700; }
+:root {
+  --ink: #2b2a3a;
+  --soft: #7d7a8c;
+  --paper: #fffdf7;
+  --tile: #f1ede2;
+  --edge: #d9d2c2;
+  --sun: #ffd35c;
+  --sun-edge: #dca52f;
+  --leaf: #72c25a;
+}
+* { box-sizing: border-box; margin: 0; }
+
+/* The window is transparent, so whatever is behind it shows through. */
+body { height: 100vh; overflow: hidden; color: var(--ink); font: 500 16px/1.35 Fredoka, "Segoe UI", system-ui, sans-serif; user-select: none; }
+#view { display: block; width: 100vw; height: 100vh; cursor: grab; }
+#view.on-him, #view.on-tool { cursor: pointer; }
+
+/* Everything he says and everything that unfolds is a clean card with a dark line around it. */
+.bubble, .shelf, #album { background: var(--paper); border: 3px solid var(--ink); border-radius: 18px; }
+
+#speech { pointer-events: none; position: fixed; top: 0; left: 0; width: max-content; max-width: 320px; }
+#speech:has(.cards, .top) { max-width: 520px; }
+.bubble { position: relative; display: flex; flex-direction: column; align-items: center; padding: 9px 17px 11px; text-align: center; text-wrap: balance; transform-origin: 50% 100%; animation: pop .18s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+/* The point, right above whoever is talking */
+.bubble::after { content: ""; position: absolute; bottom: -9px; left: calc(var(--tail, 50%) - 9px); width: 14px; height: 14px; background: var(--paper); border: solid var(--ink); border-width: 0 3px 3px 0; border-radius: 0 0 4px; rotate: 45deg; }
+/* While you look for a place, the bubble stays out of the way at the top */
+.bubble.top { flex-direction: row; gap: 12px; padding: 7px 8px 7px 16px; font-size: 15px; }
+.bubble.top .row { margin: 0; }
+.bubble.top::after { display: none; }
+/* What it is about stands above what he says, like a name in a game */
+.small { order: -1; font-size: 12.5px; font-weight: 600; color: #b0762a; }
+
+#emote { position: fixed; top: 0; left: 0; font-size: 18px; font-weight: 600; white-space: nowrap; pointer-events: none; -webkit-text-stroke: 4px var(--paper); paint-order: stroke fill; }
+#emote.swear { color: #d9483b; font-size: 25px; }
+#emote.alarm { color: #d9483b; font-size: 38px; font-weight: 700; line-height: 1; }
+
+/* Buttons have a thick lower edge, and go down when you press them. */
+button { padding: 4px 15px 5px; font: inherit; font-size: 14px; font-weight: 600; color: var(--ink); background: var(--tile); border: 0; border-radius: 11px; box-shadow: inset 0 -3px var(--edge); white-space: nowrap; cursor: pointer; transition: background .1s; }
+button:hover { background: #ffe9a6; box-shadow: inset 0 -3px #e6bf5a; }
+button:active { padding-top: 6px; padding-bottom: 3px; box-shadow: inset 0 -1px #e6bf5a; }
+button:focus-visible { outline: 3px solid #3d7fd6; outline-offset: 2px; }
+.row { pointer-events: auto; display: flex; flex-wrap: wrap; justify-content: center; gap: 7px; margin-top: 8px; }
+/* A question with pictures */
+.fork button { display: grid; justify-items: center; min-width: 112px; padding: 7px 10px 9px; border-radius: 14px; }
+.fork canvas { width: 76px; height: 76px; }
+.cards { flex-wrap: nowrap; }
+.cards button { font-size: 13px; line-height: 1.2; }
+.cards + .row button, .fork + .row button { color: var(--soft); }
+
+#menu { position: fixed; bottom: 8px; left: 0; right: 0; z-index: 4; display: grid; justify-items: center; gap: 7px; pointer-events: none; }
+#menu button { pointer-events: auto; }
+#menu .foot { display: flex; gap: 6px; }
+#menu [hidden] { display: none; }
+#fast, .pill { height: 34px; border-radius: 17px; box-shadow: none; color: var(--paper); background: var(--ink); }
+#fast { padding: 0 14px; background: #d9713b; }
+#fast::before { content: "\25B6\25B6 "; font-size: 10px; }
+/* The age, with how much of it is over */
+.pill { position: relative; min-width: 168px; padding: 0 16px 8px; font-size: 14.5px; }
+#menu .pill:hover { background: #403e55; }
+.look .pill { animation: look .55s ease-in-out infinite alternate; background: #d9713b; }
+.pill .title::after { content: " \25B4"; font-size: 11px; opacity: .7; }
+.pill[aria-expanded="true"] .title::after { content: " \25BE"; }
+.pill::before { content: ""; position: absolute; left: 14px; right: 14px; bottom: 6px; height: 5px; border-radius: 3px; background: #ffffff2e; }
+.pill .track { position: absolute; left: 14px; right: 14px; bottom: 6px; height: 5px; }
+.pill .bar { position: absolute; left: 0; bottom: 0; height: 5px; min-width: 5px; border-radius: 3px; background: var(--leaf); }
+.shelf { pointer-events: auto; padding: 7px 11px 11px; transform-origin: 50% 100%; animation: pop .18s cubic-bezier(.3, 1.5, .5, 1) backwards; }
+.shelf .say { text-wrap: balance; max-width: 470px; margin: 0 auto 7px; text-align: center; font-size: 13.5px; color: var(--soft); }
+.things { display: flex; justify-content: center; gap: 5px; }
+.things button { display: grid; justify-items: center; align-content: center; min-width: 60px; padding: 4px 6px 7px; font-size: 12px; font-weight: 500; white-space: nowrap; border-radius: 13px; }
+.things canvas { display: block; width: 44px; height: 44px; pointer-events: none; }
+.things .tool { min-width: 0; padding: 4px 5px 7px; touch-action: none; }
+.things .slim { min-width: 0; padding: 0 10px 4px; font-size: 22px; }
+.things .on, .things .taken, #album .tabs .on { background: var(--sun); box-shadow: inset 0 -3px var(--sun-edge); }
+
+#found { position: fixed; top: 10px; left: 50%; transform: translateX(-50%); padding: 5px 16px; font-size: 13.5px; font-weight: 600; white-space: nowrap; color: var(--paper); background: var(--ink); border-radius: 15px; pointer-events: none; }
+#found::before { content: "\2605"; margin-right: 7px; color: var(--sun); }
+#found[hidden], #album[hidden] { display: none; }
+
+#album { position: fixed; inset: 10px; z-index: 5; display: grid; grid-template: auto auto 1fr 70px / 1fr auto; gap: 9px 10px; padding: 14px 16px 12px; }
+#album .title { font-size: 21px; font-weight: 600; line-height: 1.4; }
+#album .tabs { grid-area: 2 / 1 / 3 / 3; display: flex; justify-content: space-between; gap: 5px; }
+#album .tabs button { flex: auto; padding: 4px 4px 7px; font-size: 12.5px; line-height: 1.25; white-space: pre-line; }
+#album .grid { grid-area: 3 / 1 / 4 / 3; min-height: 0; overflow-y: auto; display: grid; grid-template-columns: repeat(8, 1fr); align-content: start; gap: 6px; padding: 2px 6px 2px 2px; }
+#album .diary, #album .photo { grid-area: 3 / 1 / 4 / 3; min-height: 0; overflow-y: auto; }
+#album .grid, #album .diary { scrollbar-width: thin; scrollbar-color: var(--edge) transparent; }
+#album .diary { padding: 0 12px 0 4px; font-size: 14.5px; line-height: 1.45; }
+#album .age { margin: 12px 0 6px; font-size: 16px; font-weight: 600; border-bottom: 2px solid var(--edge); }
+#album .age:first-child { margin-top: 0; }
+#album .entry { margin: 0 0 8px; font-weight: 400; }
+#album .entry b { font-size: 12px; font-weight: 600; background: var(--tile); border-radius: 6px; padding: 1px 7px; }
+#album .photo { display: grid; grid-template-rows: 1fr auto; justify-items: center; gap: 8px; overflow: hidden; }
+#album .photo canvas { min-height: 0; height: 100%; border: 2px solid var(--edge); border-radius: 10px; }
+#album .photo .row { margin: 0; }
+#album .cell { padding: 0; aspect-ratio: 1; background: #e4efe2; box-shadow: none; border-radius: 12px; }
+#album .cell canvas { display: block; width: 100%; height: 100%; }
+#album .cell:hover { background: #ffe9a6; }
+#album .unknown { background: var(--tile); }
+#album .unknown canvas { filter: brightness(0); opacity: .16; }
+#album .fresh { background: var(--sun); }
+#album .caption { grid-area: 4 / 1 / 5 / 3; border-top: 2px solid var(--edge); padding-top: 8px; font-size: 14px; line-height: 1.35; }
+#album .caption b { display: block; font-size: 15.5px; font-weight: 600; }
+#album .caption span { font-weight: 400; }
+
+@keyframes look { to { transform: translateY(-9px); } }
+@keyframes pop { from { transform: scale(.7); opacity: 0; } }
+@media (prefers-reduced-motion: reduce) { .bubble, .shelf, .look .pill { animation: none; } }

@@ -1,0 +1,84 @@
+{
+  "name": "someone-lives-on-your-desktop",
+  "productName": "SOMEONE LIVES ON YOUR DESKTOP",
+  "version": "0.1.0",
+  "description": "You opened a tab. A beaver built a civilization.",
+  "author": "TUITIONWARE",
+  "license": "MIT",
+  "private": true,
+  "main": "main.js",
+  "scripts": {
+    "start": "electron .",
+    "demo": "electron . --demo",
+    "build": "electron-builder --win --x64 --publish never",
+    "build:mac": "electron-builder --mac --publish never"
+  },
+  "devDependencies": {
+    "electron": "45.8.3",
+    "electron-builder": "^26.18.0",
+    "three": "0.188.0"
+  },
+  "overrides": {
+    "tar": "8.2.2"
+  },
+  "build": {
+    "appId": "com.tuitionware.episode2",
+    "copyright": "TUITIONWARE",
+    "files": [
+      "main.js",
+      "preload.js",
+      "clock.js",
+      "save-image.js",
+      "ui/**",
+      {
+        "from": "node_modules/three/build",
+        "to": "three",
+        "filter": [
+          "three.module.js",
+          "three.core.js"
+        ]
+      },
+      {
+        "from": "node_modules/three",
+        "to": "three",
+        "filter": [
+          "LICENSE"
+        ]
+      }
+    ],
+    "electronLanguages": [
+      "en-US",
+      "en"
+    ],
+    "win": {
+      "target": "zip",
+      "icon": "icon.png",
+      "requestedExecutionLevel": "asInvoker",
+      "artifactName": "someone-lives-on-your-desktop-${version}-windows.${ext}"
+    },
+    "mac": {
+      "target": [
+        {
+          "target": "zip",
+          "arch": [
+            "universal"
+          ]
+        }
+      ],
+      "icon": "icon.png",
+      "category": "public.app-category.entertainment",
+      "identity": "-",
+      "hardenedRuntime": false,
+      "notarize": false,
+      "artifactName": "someone-lives-on-your-desktop-${version}-mac.${ext}"
+    },
+    "electronFuses": {
+      "runAsNode": false,
+      "enableNodeOptionsEnvironmentVariable": false,
+      "enableNodeCliInspectArguments": false,
+      "enableEmbeddedAsarIntegrityValidation": true,
+      "onlyLoadAppFromAsar": true,
+      "grantFileProtocolExtraPrivileges": false
+    }
+  }
+}

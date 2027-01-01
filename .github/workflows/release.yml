@@ -1,25 +1,39 @@
-# Builds the download from the code in this repository.
-# Runs when a version tag such as v1.0.0 is pushed. The release starts as a draft,
-# so the file can be scanned before anyone downloads it.
+# Builds the downloads from the code in this repository, for Windows and for Mac.
+# Tags: v1.1.0 is episode 1, episode2-v0.1.0 is episode 2. A tag also makes a draft release,
+# so the files can be scanned before anyone downloads them.
+# Started by hand (Run workflow), it only builds and tests. Nothing is released.
 name: Build the download
 
 on:
   push:
-    tags: ['v*']
+    tags: ['v*', 'episode2-v*']
+  workflow_dispatch:
+    inputs:
+      episode:
+        description: Which episode to build and test
+        type: choice
+        options: [episode1, episode2]
 
 permissions: {}
 
+env:
+  EPISODE: ${{ inputs.episode || (startsWith(github.ref_name, 'episode2-') && 'episode2' || 'episode1') }}
+
+defaults:
+  run:
+    shell: bash
+
 jobs:
   build:
-    runs-on: windows-latest
-    timeout-minutes: 20
+    strategy:
+      matrix:
+        include:
+          - { system: windows, runner: windows-latest, script: build }
+          - { system: mac, runner: macos-latest, script: 'build:mac' }
+    runs-on: ${{ matrix.runner }}
+    timeout-minutes: 30
     permissions:
-      contents: write # create the draft release
-      id-token: write # sign the record of where the file was built
-      attestations: write
-    defaults:
-      run:
-        shell: bash
+      contents: read
     steps:
       # Actions are pinned to exact commits, so they cannot change quietly.
       - uses: actions/checkout@3d3c42e5aac5ba805825da76410c181273ba90b1 # v7.0.1
@@ -30,33 +44,82 @@ jobs:
           node-version: 22
 
       - name: Check that the tag matches the app version
-        run: test "$GITHUB_REF_NAME" = "v$(node -p "require('./episode1/package.json').version")"
+        if: github.ref_type == 'tag'
+        run: test "${GITHUB_REF_NAME##*v}" = "$(node -p "require('./$EPISODE/package.json').version")"
 
       - name: Install the exact versions in package-lock.json
         run: npm ci
-        working-directory: episode1
+        working-directory: ${{ env.EPISODE }}
 
       - name: Test the counting rules
+        if: env.EPISODE == 'episode1'
         run: node --test tools/evidence.test.mjs
 
       - name: Build
-        run: npm run build
-        working-directory: episode1
+        run: npm run ${{ matrix.script }}
+        working-directory: ${{ env.EPISODE }}
 
-      - name: Write the SHA-256 checksum
-        run: sha256sum --text *.zip | tee SHA256SUMS.txt
-        working-directory: episode1/dist
+      # Nobody here owns a Mac, so this is where the Mac version gets tried.
+      - name: Try the Mac app
+        if: matrix.system == 'mac'
+        run: |
+          mkdir -p "$RUNNER_TEMP/try" && ditto -x -k "$EPISODE"/dist/*-mac.zip "$RUNNER_TEMP/try"
+          app=$(ls -d "$RUNNER_TEMP"/try/*.app)
+          program="$app/Contents/MacOS/$(basename "$app" .app)"
+          codesign --verify --deep --strict --verbose=2 "$app"
+          lipo -archs "$program" | grep x86_64 | grep arm64
+          touch "$RUNNER_TEMP/before"
+          "$program" & pid=$!
+          sleep 20
+          screencapture -x "$RUNNER_TEMP/try/screen.png" || true
+          kill -0 $pid
+          osascript -e "tell application id \"$(defaults read "$app/Contents/Info" CFBundleIdentifier)\" to quit" || kill $pid
+          sleep 5
+          if kill -0 $pid 2>/dev/null; then echo "Still running after quitting"; exit 1; fi
+          echo "Files the app left behind:"
+          find ~/Library -newer "$RUNNER_TEMP/before" \( -ipath '*tuitionware*' -o -path '*YOUR COMPUTER*' -o -path '*SOMEONE LIVES*' \) -type f 2>/dev/null || true
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        if: matrix.system == 'mac' && !cancelled()
+        with:
+          name: mac-screen
+          path: ${{ runner.temp }}/try/screen.png
+          if-no-files-found: ignore
+
+      - uses: actions/upload-artifact@cf430e030ddbb5b0abf93d22962f4752f3646cd9 # v7.0.2
+        with:
+          name: download-${{ matrix.system }}
+          path: ${{ env.EPISODE }}/dist/*.zip
+          if-no-files-found: error
+
+  release:
+    if: github.ref_type == 'tag'
+    needs: build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    permissions:
+      contents: write # create the draft release
+      id-token: write # sign the record of where the files were built
+      attestations: write
+    steps:
+      - uses: actions/download-artifact@9000827ccba6bdab643e8b6fd33ac0654aef8333 # v8.0.2
+        with:
+          pattern: download-*
+          merge-multiple: true
+
+      - name: Write the SHA-256 checksums
+        run: sha256sum *.zip | tee SHA256SUMS.txt
 
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
-          subject-path: episode1/dist/*.zip
+          subject-path: '*.zip'
 
       - name: Create the draft release
-        run: >
-          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft
-          --title "YOUR COMPUTER IS SUING YOU $GITHUB_REF_NAME"
-          --notes-file SHA256SUMS.txt
-          *.zip SHA256SUMS.txt
-        working-directory: episode1/dist
+        run: |
+          case "$EPISODE" in
+            episode1) title="YOUR COMPUTER IS SUING YOU" ;;
+            episode2) title="SOMEONE LIVES ON YOUR DESKTOP" ;;
+          esac
+          gh release create "$GITHUB_REF_NAME" --repo "$GITHUB_REPOSITORY" --verify-tag --draft \
+            --title "$title v${GITHUB_REF_NAME##*v}" --notes-file SHA256SUMS.txt *.zip SHA256SUMS.txt
         env:
           GH_TOKEN: ${{ github.token }}

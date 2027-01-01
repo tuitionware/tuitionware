@@ -11,3 +11,6 @@ archive/
 # The site lives in its own repository: tuitionware.github.io
 site/
 tools/show-site.mjs
+
+# The paid version's extra people and lines
+episode2/paid/
